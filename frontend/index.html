@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spam Email Detector</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">NLP + Word2Vec + Naive Bayes</p>
+        <h1><span id="typingText"></span><span class="caret"></span></h1>
+      </div>
+      <button id="themeToggle" class="icon-button" type="button" aria-label="Toggle dark mode">Dark</button>
+    </header>
+
+    <main class="dashboard">
+      <section class="panel input-panel">
+        <div class="panel-heading">
+          <div>
+            <h2>Email Scanner</h2>
+            <p>Paste an email or SMS message and run the classifier.</p>
+          </div>
+        </div>
+
+        <textarea id="messageInput" placeholder="Example: Congratulations! You won a free prize. Click now to claim..."></textarea>
+        <div id="dropZone" class="drop-zone">
+          <input id="fileInput" type="file" accept=".csv,.xlsx,.xls" />
+          <div>
+            <strong>Drop CSV or Excel file here</strong>
+            <span>or click to upload. Use a column named message, text, email, content, body, or v2.</span>
+          </div>
+        </div>
+        <div id="fileMeta" class="file-meta"></div>
+        <p id="errorText" class="error-text" role="alert"></p>
+
+        <button id="predictButton" class="predict-button" type="button">
+          <span class="button-label">Predict</span>
+          <span class="loader" aria-hidden="true"></span>
+        </button>
+      </section>
+
+      <section id="resultCard" class="panel result-card idle">
+        <p class="eyebrow">Prediction</p>
+        <h2 id="predictionLabel">Awaiting scan</h2>
+        <p id="confidenceText">Confidence will appear here.</p>
+
+        <div class="meter-wrap">
+          <div class="meter-top">
+            <span>Spam probability</span>
+            <strong id="spamPercent">0%</strong>
+          </div>
+          <div class="meter">
+            <div id="spamBar" class="meter-fill"></div>
+          </div>
+        </div>
+
+        <div class="prob-grid">
+          <div>
+            <span>Ham</span>
+            <strong id="hamProbability">0%</strong>
+          </div>
+          <div>
+            <span>Spam</span>
+            <strong id="spamProbability">0%</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel metrics-panel">
+        <div class="panel-heading">
+          <div>
+            <h2>Model Metrics</h2>
+            <p>Loaded from the latest training run.</p>
+          </div>
+        </div>
+        <div id="accuracyChart" class="accuracy-chart"></div>
+        <div class="confusion-wrap">
+          <h3>Confusion Matrix</h3>
+          <div id="confusionMatrix" class="confusion-matrix"></div>
+        </div>
+      </section>
+
+      <section class="panel history-panel">
+        <div class="panel-heading">
+          <div>
+            <h2>Prediction History</h2>
+            <p>Stored locally in this browser session.</p>
+          </div>
+          <button id="clearHistory" class="ghost-button" type="button">Clear</button>
+        </div>
+        <div id="historyList" class="history-list"></div>
+      </section>
+
+      <section id="batchPanel" class="panel batch-panel">
+        <div class="panel-heading">
+          <div>
+            <h2>Uploaded File Results</h2>
+            <p>Batch predictions from CSV or Excel uploads.</p>
+          </div>
+          <div id="batchSummary" class="batch-summary"></div>
+        </div>
+        <div id="batchResults" class="batch-results">
+          <p>No file uploaded yet.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
